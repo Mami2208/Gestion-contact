@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval';">
+    <title>Contacts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <section class="screen screen-active" id="listScreen">
+        <header class="appbar appbar-elevated">
+            <div class="appbar-title-wrap">
+                <div class="appbar-title">Contacts</div>
+                <div class="appbar-subtitle" id="contactsSummary">0 contacts</div>
+            </div>
+            <div class="appbar-actions">
+                <button class="icon-btn" id="btnImportNative" type="button" title="Importer">
+                    <span class="material-symbols-outlined">contacts_product</span>
+                </button>
+                <button class="icon-btn" id="btnAdd" type="button" title="Ajouter">
+                    <span class="material-symbols-outlined">add</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="search-shell">
+            <div class="search-box">
+                <span class="material-symbols-outlined search-icon">search</span>
+                <input id="searchInput" type="search" placeholder="Rechercher un contact">
+                <button class="clear-btn" id="clearSearch" type="button" aria-label="Effacer">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="chip-row" id="filterChips">
+            <button class="chip chip-active" data-filter="all" type="button">Tous</button>
+            <button class="chip" data-filter="favorites" type="button">Favoris</button>
+        </div>
+
+        <main class="content">
+            <div id="contactList" class="contact-list"></div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <div class="empty-title">Aucun contact</div>
+                <div class="empty-subtitle">Appuie sur + pour créer ton premier contact</div>
+            </div>
+        </main>
+
+        <button class="fab" id="fabAdd" type="button" title="Ajouter un contact">
+            <span class="material-symbols-outlined">add</span>
+        </button>
+    </section>
+
+    <section class="screen" id="detailScreen">
+        <header class="appbar appbar-light">
+            <button class="icon-btn" id="btnBackDetail" type="button" title="Retour">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <div class="appbar-spacer"></div>
+            <div class="appbar-actions">
+                <button class="icon-btn" id="btnToggleFav" type="button" title="Favori">
+                    <span class="material-symbols-outlined" id="favIcon">star_border</span>
+                </button>
+                <button class="icon-btn" id="btnEdit" type="button" title="Modifier">
+                    <span class="material-symbols-outlined">edit</span>
+                </button>
+                <button class="icon-btn danger" id="btnDelete" type="button" title="Supprimer">
+                    <span class="material-symbols-outlined">delete</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="detail-hero">
+            <div class="detail-avatar" id="detailAvatar">?</div>
+            <div class="detail-name" id="detailName">Contact</div>
+            <div class="detail-meta" id="detailMeta"></div>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-action" id="btnCall" type="button">
+                <span class="material-symbols-outlined">call</span>
+                <span>Appeler</span>
+            </button>
+            <button class="quick-action" id="btnSms" type="button">
+                <span class="material-symbols-outlined">chat</span>
+                <span>SMS</span>
+            </button>
+            <button class="quick-action" id="btnEmail" type="button">
+                <span class="material-symbols-outlined">email</span>
+                <span>Email</span>
+            </button>
+        </div>
+
+        <div class="detail-card" id="detailFields"></div>
+    </section>
+
+    <section class="screen" id="formScreen">
+        <header class="appbar appbar-light">
+            <button class="icon-btn" id="btnCancelForm" type="button" title="Retour">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="appbar-title-wrap">
+                <div class="appbar-title" id="formTitle">Nouveau contact</div>
+                <div class="appbar-subtitle">Enregistrer dans ce téléphone</div>
+            </div>
+            <div class="appbar-actions">
+                <button class="text-btn" id="btnSave" type="button">Enregistrer</button>
+            </div>
+        </header>
+
+        <div class="form-hero">
+            <div class="detail-avatar form-avatar" id="formAvatar">?</div>
+            <div class="form-note">Photo non ajoutée</div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <section class="form-section">
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Prénom</span>
+                        <input id="fPrenom" type="text" maxlength="50" placeholder="Prénom">
+                    </label>
+                    <label class="field">
+                        <span>Nom</span>
+                        <input id="fNom" type="text" maxlength="50" placeholder="Nom">
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Société</span>
+                    <input id="fSociete" type="text" maxlength="80" placeholder="Entreprise">
+                </label>
+            </section>
+
+            <section class="form-section">
+                <label class="field">
+                    <span>Téléphone</span>
+                    <input id="fTel" type="tel" maxlength="20" placeholder="Numéro de téléphone">
+                </label>
+                <label class="field">
+                    <span>Email</span>
+                    <input id="fEmail" type="email" maxlength="100" placeholder="Adresse email">
+                </label>
+                <label class="field">
+                    <span>Adresse</span>
+                    <input id="fAdresse" type="text" maxlength="150" placeholder="Adresse complète">
+                </label>
+                <label class="field">
+                    <span>Date de naissance</span>
+                    <input id="fNaissance" type="date">
+                </label>
+                <label class="field">
+                    <span>Note</span>
+                    <textarea id="fNote" rows="4" maxlength="200" placeholder="Ajouter une note"></textarea>
+                </label>
+            </section>
+
+            <section class="form-section danger-zone" id="deleteSection">
+                <button class="delete-btn" id="btnDeleteForm" type="button">Supprimer ce contact</button>
+            </section>
+        </form>
+    </section>
+</div>
+
+<script src="cordova.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

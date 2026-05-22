@@ -1,0 +1,19 @@
+{
+  "devDependencies": {
+    "cordova-android": "^15.0.0",
+    "cordova-plugin-contacts": "~3.0.1"
+  },
+  "scripts": {
+    "build:android": "JAVA_HOME=\"$(/usr/libexec/java_home -v 21)\" cordova build android",
+    "emulate:android": "JAVA_HOME=\"$(/usr/libexec/java_home -v 21)\" cordova emulate android --target Medium_Phone_API_36.1",
+    "run:android": "JAVA_HOME=\"$(/usr/libexec/java_home -v 21)\" cordova run android"
+  },
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-contacts": {}
+    },
+    "platforms": [
+      "android"
+    ]
+  }
+}

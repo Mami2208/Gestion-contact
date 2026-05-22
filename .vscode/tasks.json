@@ -1,0 +1,39 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "android: start emulator",
+			"type": "shell",
+			"command": "$HOME/Library/Android/sdk/emulator/emulator",
+			"args": [
+				"-avd",
+				"Medium_Phone_API_36.1",
+				"-no-snapshot-save",
+				"-netdelay",
+				"none",
+				"-netspeed",
+				"full"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "android: start emulator",
+			"type": "shell",
+			"command": "$HOME/Library/Android/sdk/emulator/emulator",
+			"args": [
+				"-avd",
+				"Medium_Phone_API_36.1",
+				"-no-snapshot-save",
+				"-netdelay",
+				"none",
+				"-netspeed",
+				"full"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
